@@ -1,0 +1,52 @@
+﻿@model MVC.Models.TodoTask
+@{
+
+    ViewData["Title"] = "Task Details";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <div class="card border-0 shadow-sm bg-white">
+
+        <div class="card-body p-4">
+
+
+
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <h3 class="text-secondary fw-bold mb-0">Task Card #@Model.Id</h3>
+                @if (Model.IsCompleted)
+                {
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">Completed</span>
+                }
+
+
+                else
+                {
+                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1">In Progress</span>
+                }
+            </div>
+
+            <hr class="text-muted my-3" />
+
+            <h4 class="text-dark fw-bold mb-3">@Model.Title</h4>
+
+            <div class="bg-light p-3 rounded mb-4" style="min-height: 80px;">
+                <p class="mb-0 text-secondary" style="white-space: pre-wrap;">@(string.IsNullOrEmpty(Model.Description) ? "No additional description provided." : Model.Description)</p>
+            </div>
+
+
+
+            <div class="text-muted mb-4" style="font-size: 0.85rem;">
+
+
+                <strong>Created at:</strong> @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm:ss")
+            </div>
+
+            <div class="border-top pt-3">
+
+                <a href="@Url.Action("Index", "Task")" class="btn btn-primary px-4 fw-semibold">
+                    ← Back to Task List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

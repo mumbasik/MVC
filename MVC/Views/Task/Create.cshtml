@@ -1,0 +1,42 @@
+﻿@model MVC.Models.TodoTask
+@{
+    ViewData["Title"] = "Create Task";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+
+
+
+    <div class="card border-0 shadow-sm bg-white">
+
+        <div class="card-body p-4">
+
+
+            <h3 class="card-title text-secondary fw-bold mb-4"> Create New Task</h3>
+
+            <form method="post" action="@Url.Action("Create", "Task")">
+                <div class="mb-3">
+
+
+
+                    <label for="Title" class="form-label fw-semibold text-dark">Task Title <span class="text-danger">*</span></label>
+                    <input type="text" name="Title" class="form-control" placeholder="What needs to be done?" required />
+                </div>
+
+                <div class="mb-4">
+                    <label for="Description" class="form-label fw-semibold text-dark">Detailed Description</label>
+                    <textarea name="Description" class="form-control" rows="4" placeholder="Add some extra details here..."></textarea>
+                </div>
+
+
+
+                <div class="d-flex justify-content-end gap-2 border-top pt-3">
+
+                    <a href="@Url.Action("Index", "Task")" class="btn btn-light px-4">Cancel</a>
+
+                    <button type="submit" class="btn btn-success px-4 fw-bold">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
